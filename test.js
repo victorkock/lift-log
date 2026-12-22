@@ -1,0 +1,12 @@
+const assert=require('assert'),L=require('./logic.js');
+const ex=(w,reps,x={})=>({name:'A',target:3,max:12,step:2,good:true,sets:reps.map(r=>({w,r,done:true})),...x});
+assert.match(L.advice(ex(20,[12,12,12])),/22 kg/);
+assert.match(L.advice(ex(20,[10,10,9])),/Stay at 20/);
+assert.match(L.advice(ex(20,[12,12])),/Stay/);
+assert.match(L.advice(ex(20,[12,12,12],{good:false})),/Stay/);
+assert.equal(L.volume(ex(20,[10,10,9])),580);
+assert.equal(L.compare(ex(20,[9]),ex(20,[10])),-1);
+assert.equal(L.compare(ex(22,[8]),ex(20,[12])),1);
+assert.equal(L.history([{date:'d',ex:[ex(20,[8])]}],'A').length,1);
+assert.deepEqual(L.TEMPLATE.map(w=>w.ex.length),[5,5,5]);
+console.log('All logic tests passed');
